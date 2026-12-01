@@ -3,28 +3,49 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRASH DROP</title>
 <style>
+* { box-sizing: border-box; }
 body {
   margin: 0;
-  background: #151515;
+  background: #111;
   color: white;
   font-family: Arial, sans-serif;
   text-align: center;
 }
 header {
   background: #242424;
-  padding: 25px;
+  padding: 22px;
   color: #b6ff00;
   font-size: 30px;
   font-weight: bold;
 }
-main { padding: 30px 15px; }
+main { padding: 25px 12px; }
 .balance {
-  font-size: 30px;
   color: #b6ff00;
-  margin: 30px;
+  font-size: 27px;
+  margin: 25px;
+}
+.case {
+  width: 145px;
+  height: 145px;
+  margin: 25px auto;
+  border: 4px solid #b6ff00;
+  border-radius: 22px;
+  background: linear-gradient(135deg,#383838,#171717);
+  display: grid;
+  place-items: center;
+  font-size: 75px;
+  box-shadow: 0 0 20px #b6ff0055;
+}
+.shake {
+  animation: shake .12s infinite;
+}
+@keyframes shake {
+  0% { transform: translateX(-5px) rotate(-4deg); }
+  50% { transform: translateX(5px) rotate(4deg); }
+  100% { transform: translateX(-5px) rotate(-4deg); }
 }
 button {
   background: #b6ff00;
@@ -35,10 +56,61 @@ button {
   font-size: 18px;
   font-weight: bold;
 }
+button:disabled { opacity: .5; }
+.roulette {
+  display: none;
+  overflow: hidden;
+  margin: 25px auto;
+  max-width: 100%;
+  border: 2px solid #b6ff00;
+  border-radius: 12px;
+  background: #222;
+  position: relative;
+}
+.roulette::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 3px solid white;
+  box-shadow: 0 0 8px white;
+}
+.track {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  width: max-content;
+}
+.skin {
+  width: 95px;
+  height: 100px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #333;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  border: 2px solid #777;
+}
+.skin small {
+  font-size: 10px;
+}
+.common { border-color: #999; }
+.rare { border-color: #249cff; }
+.epic { border-color: #bd55ff; }
 #result {
-  margin-top: 30px;
-  font-size: 24px;
+  min-height: 65px;
+  margin-top: 25px;
+  font-size: 23px;
   font-weight: bold;
+}
+.flash {
+  animation: flash .5s ease;
+}
+@keyframes flash {
+  0% { background: white; }
+  100% { background: #111; }
 }
 </style>
 </head>
@@ -46,34 +118,89 @@ button {
 <header>🗑️ TRASH DROP</header>
 <main>
 <h2>Добро пожаловать!</h2>
-<p>Твоя игра начинается здесь.</p>
-<div class="balance" id="balance">0 TC</div>
-<button onclick="openCase()">🎁 ОТКРЫТЬ КЕЙС</button>
+<p>Открывай кейсы и получай скины!</p>
+<div class="balance">0 TC</div>
+
+<div class="case" id="case">🎁</div>
+
+<button id="openButton" onclick="openCase()">
+🎁 ОТКРЫТЬ КЕЙС
+</button>
+
+<div class="roulette" id="roulette">
+  <div class="track" id="track"></div>
+</div>
+
 <div id="result"></div>
 </main>
 
 <script>
-let balance = 0;
 let opening = false;
+
+const skins = [
+  {name:"Мусорщик", rarity:"ОБЫЧНЫЙ", icon:"🗑️", type:"common"},
+  {name:"Ржавый", rarity:"ОБЫЧНЫЙ", icon:"🔧", type:"common"},
+  {name:"Синий огонь", rarity:"РЕДКИЙ", icon:"🔵", type:"rare"},
+  {name:"Неон", rarity:"РЕДКИЙ", icon:"💎", type:"rare"},
+  {name:"Фантом", rarity:"ЭПИЧЕСКИЙ", icon:"👻", type:"epic"}
+];
 
 function openCase() {
   if (opening) return;
   opening = true;
 
+  const btn = document.getElementById("openButton");
+  const box = document.getElementById("case");
+  const roulette = document.getElementById("roulette");
+  const track = document.getElementById("track");
   const result = document.getElementById("result");
-  result.textContent = "🎲 Открываем кейс...";
-  
+
+  btn.disabled = true;
+  result.textContent = "🎲 Кейс открывается...";
+  box.classList.add("shake");
+  roulette.style.display = "block";
+  track.style.transition = "none";
+  track.style.transform = "translateX(0)";
+  track.innerHTML = "";
+
+  const winner = Math.random() < 0.65
+    ? skins[0]
+    : Math.random() < 0.857
+      ? skins[2]
+      : skins[4];
+
+  let items = [];
+  for (let i = 0; i < 30; i++) {
+    items.push(skins[Math.floor(Math.random() * skins.length)]);
+  }
+  items[24] = winner;
+
+  items.forEach(s => {
+    const card = document.createElement("div");
+    card.className = "skin " + s.type;
+    card.innerHTML = s.icon + "<small>" + s.name + "</small>";
+    track.appendChild(card);
+  });
+
   setTimeout(() => {
-    const roll = Math.random() * 100;
-    let rarity;
+    box.classList.remove("shake");
+    const cardWidth = 103;
+    const target = 24 * cardWidth + 47.5;
+    const center = roulette.clientWidth / 2;
+    track.style.transition = "transform 5s cubic-bezier(.08,.75,.12,1)";
+    track.style.transform = `translateX(-${target - center}px)`;
+  }, 100);
 
-    if (roll < 65) rarity = "ОБЫЧНЫЙ";
-    else if (roll < 95) rarity = "РЕДКИЙ";
-    else rarity = "ЭПИЧЕСКИЙ";
-
-    result.textContent = "🎉 Выпал скин: " + rarity + "!";
+  setTimeout(() => {
+    document.body.classList.add("flash");
+    result.innerHTML =
+      "🏆 ВЫПАЛ СКИН!<br>" +
+      winner.icon + " " + winner.name +
+      "<br>Редкость: " + winner.rarity;
+    setTimeout(() => document.body.classList.remove("flash"), 500);
+    btn.disabled = false;
     opening = false;
-  }, 1500);
+  }, 5400);
 }
 </script>
 </body>
