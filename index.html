@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,201 +5,104 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRASH DROP</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #111;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-}
-header {
-  background: #242424;
-  padding: 22px;
-  color: #b6ff00;
-  font-size: 30px;
-  font-weight: bold;
-}
-main { padding: 25px 12px; }
-.balance {
-  color: #b6ff00;
-  font-size: 27px;
-  margin: 25px;
-}
-.case {
-  width: 145px;
-  height: 145px;
-  margin: 25px auto;
-  border: 4px solid #b6ff00;
-  border-radius: 22px;
-  background: linear-gradient(135deg,#383838,#171717);
-  display: grid;
-  place-items: center;
-  font-size: 75px;
-  box-shadow: 0 0 20px #b6ff0055;
-}
-.shake {
-  animation: shake .12s infinite;
-}
-@keyframes shake {
-  0% { transform: translateX(-5px) rotate(-4deg); }
-  50% { transform: translateX(5px) rotate(4deg); }
-  100% { transform: translateX(-5px) rotate(-4deg); }
-}
-button {
-  background: #b6ff00;
-  color: black;
-  border: 0;
-  border-radius: 12px;
-  padding: 16px 25px;
-  font-size: 18px;
-  font-weight: bold;
-}
-button:disabled { opacity: .5; }
-.roulette {
-  display: none;
-  overflow: hidden;
-  margin: 25px auto;
-  max-width: 100%;
-  border: 2px solid #b6ff00;
-  border-radius: 12px;
-  background: #222;
-  position: relative;
-}
-.roulette::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  border-left: 3px solid white;
-  box-shadow: 0 0 8px white;
-}
-.track {
-  display: flex;
-  gap: 8px;
-  padding: 12px;
-  width: max-content;
-}
-.skin {
-  width: 95px;
-  height: 100px;
-  flex-shrink: 0;
-  border-radius: 10px;
-  background: #333;
-  display: grid;
-  place-items: center;
-  font-size: 32px;
-  border: 2px solid #777;
-}
-.skin small {
-  font-size: 10px;
-}
-.common { border-color: #999; }
-.rare { border-color: #249cff; }
-.epic { border-color: #bd55ff; }
-#result {
-  min-height: 65px;
-  margin-top: 25px;
-  font-size: 23px;
-  font-weight: bold;
-}
-.flash {
-  animation: flash .5s ease;
-}
-@keyframes flash {
-  0% { background: white; }
-  100% { background: #111; }
-}
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:#fff;font-family:Arial,sans-serif;text-align:center}
+header{background:#242424;padding:22px;color:#b6ff00;font-size:30px;font-weight:bold}
+main{padding:20px 10px}
+.balance{color:#b6ff00;font-size:27px;margin:20px}
+.case{width:140px;height:140px;margin:25px auto;border:4px solid #b6ff00;border-radius:22px;background:linear-gradient(135deg,#383838,#171717);display:grid;place-items:center;font-size:75px;box-shadow:0 0 20px #b6ff0055}
+.shake{animation:shake .12s infinite}
+@keyframes shake{0%{transform:translateX(-5px) rotate(-4deg)}50%{transform:translateX(5px) rotate(4deg)}100%{transform:translateX(-5px) rotate(-4deg)}}
+button{background:#b6ff00;color:#000;border:0;border-radius:12px;padding:16px 25px;font-size:18px;font-weight:bold}
+button:disabled{opacity:.5}
+.roulette{display:none;overflow:hidden;margin:25px auto;width:100%;border:2px solid #b6ff00;border-radius:12px;background:#222;position:relative}
+.roulette:after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:3px solid white;box-shadow:0 0 8px white;pointer-events:none}
+.track{display:flex;gap:8px;padding:12px;width:max-content}
+.skin{width:95px;height:100px;flex-shrink:0;border-radius:10px;background:#333;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;border:2px solid #777;text-align:center;overflow:hidden}
+.skin small{font-size:10px;padding:2px}
+.common{border-color:#999}.rare{border-color:#249cff}.epic{border-color:#bd55ff}.legendary{border-color:#ffcf32}.mythic{border-color:#ff4444}.chromatic{border-color:#ff62e5}.blackhole{border-color:white;box-shadow:0 0 12px #a000ff}
+#result{min-height:75px;margin-top:25px;font-size:22px;font-weight:bold}
+#inventory{margin:25px 0;padding:15px;background:#202020;border-radius:12px;text-align:left}
+.inventory-item{padding:8px;border-bottom:1px solid #444}
+.note{color:#aaa;font-size:12px}
 </style>
 </head>
 <body>
 <header>🗑️ TRASH DROP</header>
 <main>
 <h2>Добро пожаловать!</h2>
-<p>Открывай кейсы и получай скины!</p>
+<p>MUSOR CASE</p>
 <div class="balance">0 TC</div>
-
 <div class="case" id="case">🎁</div>
-
-<button id="openButton" onclick="openCase()">
-🎁 ОТКРЫТЬ КЕЙС
-</button>
-
-<div class="roulette" id="roulette">
-  <div class="track" id="track"></div>
-</div>
-
+<button id="openButton" onclick="openCase()">🎁 ОТКРЫТЬ КЕЙС</button>
+<div class="roulette" id="roulette"><div class="track" id="track"></div></div>
 <div id="result"></div>
+<div id="inventory">
+<h3>🎒 ИНВЕНТАРЬ</h3>
+<div id="items">Пока пусто</div>
+</div>
+<p class="note">Тестовая версия: баланс пока не списывается, инвентарь сбрасывается при обновлении страницы.</p>
 </main>
-
 <script>
+const skins = [{"name":"Мусорщик","rarity":"ОБЫЧНЫЙ","icon":"🗑️","type":"common"},{"name":"Ржавый","rarity":"ОБЫЧНЫЙ","icon":"🔧","type":"common"},{"name":"Картонный","rarity":"ОБЫЧНЫЙ","icon":"📦","type":"common"},{"name":"Пакет","rarity":"ОБЫЧНЫЙ","icon":"🛍️","type":"common"},{"name":"Старый ботинок","rarity":"ОБЫЧНЫЙ","icon":"👟","type":"common"},{"name":"Баночный","rarity":"ОБЫЧНЫЙ","icon":"🥫","type":"common"},{"name":"Пыльный","rarity":"ОБЫЧНЫЙ","icon":"🌫️","type":"common"},{"name":"Зелёный мусор","rarity":"ОБЫЧНЫЙ","icon":"🟢","type":"common"},{"name":"Сломанный","rarity":"ОБЫЧНЫЙ","icon":"🪛","type":"common"},{"name":"Пластиковый","rarity":"ОБЫЧНЫЙ","icon":"🧴","type":"common"},{"name":"Грязный","rarity":"ОБЫЧНЫЙ","icon":"🟤","type":"common"},{"name":"Бумажный","rarity":"ОБЫЧНЫЙ","icon":"📄","type":"common"},{"name":"Железяка","rarity":"ОБЫЧНЫЙ","icon":"⚙️","type":"common"},{"name":"Кирпичный","rarity":"ОБЫЧНЫЙ","icon":"🧱","type":"common"},{"name":"Резиновый","rarity":"ОБЫЧНЫЙ","icon":"⚫","type":"common"},{"name":"Потрёпанный","rarity":"ОБЫЧНЫЙ","icon":"🧵","type":"common"},{"name":"Серый дым","rarity":"ОБЫЧНЫЙ","icon":"💨","type":"common"},{"name":"Мятый","rarity":"ОБЫЧНЫЙ","icon":"🥴","type":"common"},{"name":"Старьё","rarity":"ОБЫЧНЫЙ","icon":"🪦","type":"common"},{"name":"Мусорный король","rarity":"ОБЫЧНЫЙ","icon":"👑","type":"common"},{"name":"Обломок","rarity":"ОБЫЧНЫЙ","icon":"🪨","type":"common"},{"name":"Пустая банка","rarity":"ОБЫЧНЫЙ","icon":"🥤","type":"common"},{"name":"Старая маска","rarity":"ОБЫЧНЫЙ","icon":"🎭","type":"common"},{"name":"Гнилой","rarity":"ОБЫЧНЫЙ","icon":"🍂","type":"common"},{"name":"Пыльный мешок","rarity":"ОБЫЧНЫЙ","icon":"🧺","type":"common"},{"name":"Синий огонь","rarity":"РЕДКИЙ","icon":"🔵","type":"rare"},{"name":"Неон","rarity":"РЕДКИЙ","icon":"💎","type":"rare"},{"name":"Ледяной","rarity":"РЕДКИЙ","icon":"🧊","type":"rare"},{"name":"Электрик","rarity":"РЕДКИЙ","icon":"⚡","type":"rare"},{"name":"Кислотный","rarity":"РЕДКИЙ","icon":"🧪","type":"rare"},{"name":"Лазурный","rarity":"РЕДКИЙ","icon":"🌊","type":"rare"},{"name":"Радужный","rarity":"РЕДКИЙ","icon":"🌈","type":"rare"},{"name":"Кибер","rarity":"РЕДКИЙ","icon":"🤖","type":"rare"},{"name":"Токсичный","rarity":"РЕДКИЙ","icon":"☢️","type":"rare"},{"name":"Призрачный свет","rarity":"РЕДКИЙ","icon":"👻","type":"rare"},{"name":"Молния","rarity":"РЕДКИЙ","icon":"⚡","type":"rare"},{"name":"Сапфир","rarity":"РЕДКИЙ","icon":"🔷","type":"rare"},{"name":"Изумруд","rarity":"РЕДКИЙ","icon":"💚","type":"rare"},{"name":"Алмазный","rarity":"РЕДКИЙ","icon":"💠","type":"rare"},{"name":"Голограмма","rarity":"РЕДКИЙ","icon":"🪩","type":"rare"},{"name":"Солнечный","rarity":"РЕДКИЙ","icon":"☀️","type":"rare"},{"name":"Лунный","rarity":"РЕДКИЙ","icon":"🌙","type":"rare"},{"name":"Морозный","rarity":"РЕДКИЙ","icon":"❄️","type":"rare"},{"name":"Вихрь","rarity":"РЕДКИЙ","icon":"🌀","type":"rare"},{"name":"Плазма","rarity":"РЕДКИЙ","icon":"🟣","type":"rare"},{"name":"Фантом","rarity":"ЭПИЧЕСКИЙ","icon":"👻","type":"epic"},{"name":"Демон","rarity":"ЭПИЧЕСКИЙ","icon":"😈","type":"epic"},{"name":"Кровавая луна","rarity":"ЭПИЧЕСКИЙ","icon":"🌑","type":"epic"},{"name":"Дракон","rarity":"ЭПИЧЕСКИЙ","icon":"🐉","type":"epic"},{"name":"Повелитель молний","rarity":"ЭПИЧЕСКИЙ","icon":"⚡","type":"epic"},{"name":"Король теней","rarity":"ЭПИЧЕСКИЙ","icon":"👑","type":"epic"},{"name":"Адский огонь","rarity":"ЭПИЧЕСКИЙ","icon":"🔥","type":"epic"},{"name":"Чёрный лёд","rarity":"ЭПИЧЕСКИЙ","icon":"🖤","type":"epic"},{"name":"Космический","rarity":"ЭПИЧЕСКИЙ","icon":"🌌","type":"epic"},{"name":"Разрушитель","rarity":"ЭПИЧЕСКИЙ","icon":"💥","type":"epic"},{"name":"Ядовитый король","rarity":"ЭПИЧЕСКИЙ","icon":"☢️","type":"epic"},{"name":"Кристальный","rarity":"ЭПИЧЕСКИЙ","icon":"💎","type":"epic"},{"name":"Повелитель бездны","rarity":"ЭПИЧЕСКИЙ","icon":"🌑","type":"epic"},{"name":"Золотой призрак","rarity":"ЭПИЧЕСКИЙ","icon":"✨","type":"epic"},{"name":"Огненный волк","rarity":"ЭПИЧЕСКИЙ","icon":"🐺","type":"epic"},{"name":"Адский страж","rarity":"ЭПИЧЕСКИЙ","icon":"👹","type":"epic"},{"name":"Лавовый голем","rarity":"ЭПИЧЕСКИЙ","icon":"🌋","type":"epic"},{"name":"Повелитель огня","rarity":"ЭПИЧЕСКИЙ","icon":"🔥","type":"epic"},{"name":"Тёмный охотник","rarity":"ЭПИЧЕСКИЙ","icon":"🏹","type":"epic"},{"name":"Душа бездны","rarity":"ЭПИЧЕСКИЙ","icon":"💀","type":"epic"},{"name":"Золотой король","rarity":"ЛЕГЕНДАРНЫЙ","icon":"👑","type":"legendary"},{"name":"Trash King","rarity":"ЛЕГЕНДАРНЫЙ","icon":"🔫","type":"legendary"},{"name":"Король драконов","rarity":"ЛЕГЕНДАРНЫЙ","icon":"🐉","type":"legendary"},{"name":"Повелитель галактики","rarity":"ЛЕГЕНДАРНЫЙ","icon":"🌌","type":"legendary"},{"name":"Золотой демон","rarity":"ЛЕГЕНДАРНЫЙ","icon":"😈","type":"legendary"},{"name":"Бог молний","rarity":"ЛЕГЕНДАРНЫЙ","icon":"⚡","type":"legendary"},{"name":"Император","rarity":"ЛЕГЕНДАРНЫЙ","icon":"🏆","type":"legendary"},{"name":"Огненный феникс","rarity":"ЛЕГЕНДАРНЫЙ","icon":"🔥","type":"legendary"},{"name":"Ледяной властелин","rarity":"ЛЕГЕНДАРНЫЙ","icon":"❄️","type":"legendary"},{"name":"Тёмный ангел","rarity":"ЛЕГЕНДАРНЫЙ","icon":"👼","type":"legendary"},{"name":"Звёздный страж","rarity":"ЛЕГЕНДАРНЫЙ","icon":"🌟","type":"legendary"},{"name":"Король пустоты","rarity":"ЛЕГЕНДАРНЫЙ","icon":"🕳️","type":"legendary"},{"name":"Кибербог","rarity":"ЛЕГЕНДАРНЫЙ","icon":"🤖","type":"legendary"},{"name":"Алмазный властелин","rarity":"ЛЕГЕНДАРНЫЙ","icon":"💠","type":"legendary"},{"name":"Вечный огонь","rarity":"ЛЕГЕНДАРНЫЙ","icon":"🔥","type":"legendary"},{"name":"Мифический странник","rarity":"МИФИЧЕСКИЙ","icon":"🧙","type":"mythic"},{"name":"Древний бог","rarity":"МИФИЧЕСКИЙ","icon":"🔱","type":"mythic"},{"name":"Звёздный дракон","rarity":"МИФИЧЕСКИЙ","icon":"🐲","type":"mythic"},{"name":"Повелитель времени","rarity":"МИФИЧЕСКИЙ","icon":"⌛","type":"mythic"},{"name":"Астральный дух","rarity":"МИФИЧЕСКИЙ","icon":"👁️","type":"mythic"},{"name":"Бессмертный","rarity":"МИФИЧЕСКИЙ","icon":"♾️","type":"mythic"},{"name":"Хранитель миров","rarity":"МИФИЧЕСКИЙ","icon":"🌍","type":"mythic"},{"name":"Космический ужас","rarity":"МИФИЧЕСКИЙ","icon":"👾","type":"mythic"},{"name":"Владыка хаоса","rarity":"МИФИЧЕСКИЙ","icon":"🌀","type":"mythic"},{"name":"Последний бог","rarity":"МИФИЧЕСКИЙ","icon":"☄️","type":"mythic"},{"name":"Хроматический хаос","rarity":"ХРОМАТИЧЕСКИЙ","icon":"🌈","type":"chromatic"},{"name":"Радужный демон","rarity":"ХРОМАТИЧЕСКИЙ","icon":"😈","type":"chromatic"},{"name":"Переливчатый","rarity":"ХРОМАТИЧЕСКИЙ","icon":"💎","type":"chromatic"},{"name":"Неоновая буря","rarity":"ХРОМАТИЧЕСКИЙ","icon":"🌈","type":"chromatic"},{"name":"Космический спектр","rarity":"ХРОМАТИЧЕСКИЙ","icon":"🌌","type":"chromatic"},{"name":"Призма","rarity":"ХРОМАТИЧЕСКИЙ","icon":"🔮","type":"chromatic"},{"name":"Абсолютный цвет","rarity":"ХРОМАТИЧЕСКИЙ","icon":"✨","type":"chromatic"},{"name":"Чёрная запрещённая дыра","rarity":"ЧЁРНАЯ ЗАПРЕЩЁННАЯ ДЫРА","icon":"🕳️","type":"blackhole"},{"name":"Запретный ужас","rarity":"ЧЁРНАЯ ЗАПРЕЩЁННАЯ ДЫРА","icon":"☠️","type":"blackhole"},{"name":"Чёрный абсолют","rarity":"ЧЁРНАЯ ЗАПРЕЩЁННАЯ ДЫРА","icon":"🌑","type":"blackhole"}];
 let opening = false;
+let inventory = [];
 
-const skins = [
-  {name:"Мусорщик", rarity:"ОБЫЧНЫЙ", icon:"🗑️", type:"common"},
-  {name:"Ржавый", rarity:"ОБЫЧНЫЙ", icon:"🔧", type:"common"},
-  {name:"Синий огонь", rarity:"РЕДКИЙ", icon:"🔵", type:"rare"},
-  {name:"Неон", rarity:"РЕДКИЙ", icon:"💎", type:"rare"},
-  {name:"Фантом", rarity:"ЭПИЧЕСКИЙ", icon:"👻", type:"epic"}
-];
-
-function openCase() {
-  if (opening) return;
+function randomSkin(){
+  const roll = Math.random() * 100;
+  const rarity = roll < 65 ? "common" : roll < 95 ? "rare" : "epic";
+  const pool = skins.filter(s => s.type === rarity);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+function makeCard(skin){
+  const card = document.createElement("div");
+  card.className = "skin " + skin.type;
+  const icon = document.createElement("span");
+  icon.textContent = skin.icon;
+  const name = document.createElement("small");
+  name.textContent = skin.name;
+  card.append(icon, name);
+  return card;
+}
+function openCase(){
+  if(opening) return;
   opening = true;
-
-  const btn = document.getElementById("openButton");
+  const button = document.getElementById("openButton");
   const box = document.getElementById("case");
   const roulette = document.getElementById("roulette");
   const track = document.getElementById("track");
   const result = document.getElementById("result");
-
-  btn.disabled = true;
-  result.textContent = "🎲 Кейс открывается...";
+  button.disabled = true;
+  result.textContent = "🎰 ОТКРЫВАЕМ КЕЙС...";
   box.classList.add("shake");
+  const winner = randomSkin();
+  const cards = Array.from({length:30}, () => randomSkin());
+  cards[24] = winner;
+  track.replaceChildren(...cards.map(makeCard));
   roulette.style.display = "block";
   track.style.transition = "none";
-  track.style.transform = "translateX(0)";
-  track.innerHTML = "";
-
-  const winner = Math.random() < 0.65
-    ? skins[0]
-    : Math.random() < 0.857
-      ? skins[2]
-      : skins[4];
-
-  let items = [];
-  for (let i = 0; i < 30; i++) {
-    items.push(skins[Math.floor(Math.random() * skins.length)]);
-  }
-  items[24] = winner;
-
-  items.forEach(s => {
-    const card = document.createElement("div");
-    card.className = "skin " + s.type;
-    card.innerHTML = s.icon + "<small>" + s.name + "</small>";
-    track.appendChild(card);
+  track.style.transform = "translateX(0px)";
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const winnerCard = track.children[24];
+      const distance = winnerCard.offsetLeft + winnerCard.offsetWidth / 2 - roulette.clientWidth / 2;
+      track.style.transition = "transform 4.5s cubic-bezier(.08,.75,.12,1)";
+      track.style.transform = `translateX(-${distance}px)`;
+    });
   });
-
   setTimeout(() => {
     box.classList.remove("shake");
-    const cardWidth = 103;
-    const target = 24 * cardWidth + 47.5;
-    const center = roulette.clientWidth / 2;
-    track.style.transition = "transform 5s cubic-bezier(.08,.75,.12,1)";
-    track.style.transform = `translateX(-${target - center}px)`;
-  }, 100);
-
-  setTimeout(() => {
-    document.body.classList.add("flash");
-    result.innerHTML =
-      "🏆 ВЫПАЛ СКИН!<br>" +
-      winner.icon + " " + winner.name +
-      "<br>Редкость: " + winner.rarity;
-    setTimeout(() => document.body.classList.remove("flash"), 500);
-    btn.disabled = false;
+    result.innerHTML = `🎉 ВЫПАЛ СКИН!<br>${winner.icon} ${winner.name}<br>Редкость: ${winner.rarity}`;
+    inventory.push(winner);
+    document.getElementById("items").replaceChildren(...inventory.map(s => {
+      const item = document.createElement("div");
+      item.className = "inventory-item";
+      item.textContent = `${s.icon} ${s.name} — ${s.rarity}`;
+      return item;
+    }));
+    button.disabled = false;
     opening = false;
-  }, 5400);
+  }, 4700);
 }
 </script>
 </body>
