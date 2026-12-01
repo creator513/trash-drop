@@ -45,15 +45,25 @@ button:disabled{opacity:.5}
 </main>
 <script>
 const skins = [{"name":"Мусорщик","rarity":"ОБЫЧНЫЙ","icon":"🗑️","type":"common"},{"name":"Ржавый","rarity":"ОБЫЧНЫЙ","icon":"🔧","type":"common"},{"name":"Картонный","rarity":"ОБЫЧНЫЙ","icon":"📦","type":"common"},{"name":"Пакет","rarity":"ОБЫЧНЫЙ","icon":"🛍️","type":"common"},{"name":"Старый ботинок","rarity":"ОБЫЧНЫЙ","icon":"👟","type":"common"},{"name":"Баночный","rarity":"ОБЫЧНЫЙ","icon":"🥫","type":"common"},{"name":"Пыльный","rarity":"ОБЫЧНЫЙ","icon":"🌫️","type":"common"},{"name":"Зелёный мусор","rarity":"ОБЫЧНЫЙ","icon":"🟢","type":"common"},{"name":"Сломанный","rarity":"ОБЫЧНЫЙ","icon":"🪛","type":"common"},{"name":"Пластиковый","rarity":"ОБЫЧНЫЙ","icon":"🧴","type":"common"},{"name":"Грязный","rarity":"ОБЫЧНЫЙ","icon":"🟤","type":"common"},{"name":"Бумажный","rarity":"ОБЫЧНЫЙ","icon":"📄","type":"common"},{"name":"Железяка","rarity":"ОБЫЧНЫЙ","icon":"⚙️","type":"common"},{"name":"Кирпичный","rarity":"ОБЫЧНЫЙ","icon":"🧱","type":"common"},{"name":"Резиновый","rarity":"ОБЫЧНЫЙ","icon":"⚫","type":"common"},{"name":"Потрёпанный","rarity":"ОБЫЧНЫЙ","icon":"🧵","type":"common"},{"name":"Серый дым","rarity":"ОБЫЧНЫЙ","icon":"💨","type":"common"},{"name":"Мятый","rarity":"ОБЫЧНЫЙ","icon":"🥴","type":"common"},{"name":"Старьё","rarity":"ОБЫЧНЫЙ","icon":"🪦","type":"common"},{"name":"Мусорный король","rarity":"ОБЫЧНЫЙ","icon":"👑","type":"common"},{"name":"Обломок","rarity":"ОБЫЧНЫЙ","icon":"🪨","type":"common"},{"name":"Пустая банка","rarity":"ОБЫЧНЫЙ","icon":"🥤","type":"common"},{"name":"Старая маска","rarity":"ОБЫЧНЫЙ","icon":"🎭","type":"common"},{"name":"Гнилой","rarity":"ОБЫЧНЫЙ","icon":"🍂","type":"common"},{"name":"Пыльный мешок","rarity":"ОБЫЧНЫЙ","icon":"🧺","type":"common"},{"name":"Синий огонь","rarity":"РЕДКИЙ","icon":"🔵","type":"rare"},{"name":"Неон","rarity":"РЕДКИЙ","icon":"💎","type":"rare"},{"name":"Ледяной","rarity":"РЕДКИЙ","icon":"🧊","type":"rare"},{"name":"Электрик","rarity":"РЕДКИЙ","icon":"⚡","type":"rare"},{"name":"Кислотный","rarity":"РЕДКИЙ","icon":"🧪","type":"rare"},{"name":"Лазурный","rarity":"РЕДКИЙ","icon":"🌊","type":"rare"},{"name":"Радужный","rarity":"РЕДКИЙ","icon":"🌈","type":"rare"},{"name":"Кибер","rarity":"РЕДКИЙ","icon":"🤖","type":"rare"},{"name":"Токсичный","rarity":"РЕДКИЙ","icon":"☢️","type":"rare"},{"name":"Призрачный свет","rarity":"РЕДКИЙ","icon":"👻","type":"rare"},{"name":"Молния","rarity":"РЕДКИЙ","icon":"⚡","type":"rare"},{"name":"Сапфир","rarity":"РЕДКИЙ","icon":"🔷","type":"rare"},{"name":"Изумруд","rarity":"РЕДКИЙ","icon":"💚","type":"rare"},{"name":"Алмазный","rarity":"РЕДКИЙ","icon":"💠","type":"rare"},{"name":"Голограмма","rarity":"РЕДКИЙ","icon":"🪩","type":"rare"},{"name":"Солнечный","rarity":"РЕДКИЙ","icon":"☀️","type":"rare"},{"name":"Лунный","rarity":"РЕДКИЙ","icon":"🌙","type":"rare"},{"name":"Морозный","rarity":"РЕДКИЙ","icon":"❄️","type":"rare"},{"name":"Вихрь","rarity":"РЕДКИЙ","icon":"🌀","type":"rare"},{"name":"Плазма","rarity":"РЕДКИЙ","icon":"🟣","type":"rare"},{"name":"Фантом","rarity":"ЭПИЧЕСКИЙ","icon":"👻","type":"epic"},{"name":"Демон","rarity":"ЭПИЧЕСКИЙ","icon":"😈","type":"epic"},{"name":"Кровавая луна","rarity":"ЭПИЧЕСКИЙ","icon":"🌑","type":"epic"},{"name":"Дракон","rarity":"ЭПИЧЕСКИЙ","icon":"🐉","type":"epic"},{"name":"Повелитель молний","rarity":"ЭПИЧЕСКИЙ","icon":"⚡","type":"epic"},{"name":"Король теней","rarity":"ЭПИЧЕСКИЙ","icon":"👑","type":"epic"},{"name":"Адский огонь","rarity":"ЭПИЧЕСКИЙ","icon":"🔥","type":"epic"},{"name":"Чёрный лёд","rarity":"ЭПИЧЕСКИЙ","icon":"🖤","type":"epic"},{"name":"Космический","rarity":"ЭПИЧЕСКИЙ","icon":"🌌","type":"epic"},{"name":"Разрушитель","rarity":"ЭПИЧЕСКИЙ","icon":"💥","type":"epic"},{"name":"Ядовитый король","rarity":"ЭПИЧЕСКИЙ","icon":"☢️","type":"epic"},{"name":"Кристальный","rarity":"ЭПИЧЕСКИЙ","icon":"💎","type":"epic"},{"name":"Повелитель бездны","rarity":"ЭПИЧЕСКИЙ","icon":"🌑","type":"epic"},{"name":"Золотой призрак","rarity":"ЭПИЧЕСКИЙ","icon":"✨","type":"epic"},{"name":"Огненный волк","rarity":"ЭПИЧЕСКИЙ","icon":"🐺","type":"epic"},{"name":"Адский страж","rarity":"ЭПИЧЕСКИЙ","icon":"👹","type":"epic"},{"name":"Лавовый голем","rarity":"ЭПИЧЕСКИЙ","icon":"🌋","type":"epic"},{"name":"Повелитель огня","rarity":"ЭПИЧЕСКИЙ","icon":"🔥","type":"epic"},{"name":"Тёмный охотник","rarity":"ЭПИЧЕСКИЙ","icon":"🏹","type":"epic"},{"name":"Душа бездны","rarity":"ЭПИЧЕСКИЙ","icon":"💀","type":"epic"},{"name":"Золотой король","rarity":"ЛЕГЕНДАРНЫЙ","icon":"👑","type":"legendary"},{"name":"Trash King","rarity":"ЛЕГЕНДАРНЫЙ","icon":"🔫","type":"legendary"},{"name":"Король драконов","rarity":"ЛЕГЕНДАРНЫЙ","icon":"🐉","type":"legendary"},{"name":"Повелитель галактики","rarity":"ЛЕГЕНДАРНЫЙ","icon":"🌌","type":"legendary"},{"name":"Золотой демон","rarity":"ЛЕГЕНДАРНЫЙ","icon":"😈","type":"legendary"},{"name":"Бог молний","rarity":"ЛЕГЕНДАРНЫЙ","icon":"⚡","type":"legendary"},{"name":"Император","rarity":"ЛЕГЕНДАРНЫЙ","icon":"🏆","type":"legendary"},{"name":"Огненный феникс","rarity":"ЛЕГЕНДАРНЫЙ","icon":"🔥","type":"legendary"},{"name":"Ледяной властелин","rarity":"ЛЕГЕНДАРНЫЙ","icon":"❄️","type":"legendary"},{"name":"Тёмный ангел","rarity":"ЛЕГЕНДАРНЫЙ","icon":"👼","type":"legendary"},{"name":"Звёздный страж","rarity":"ЛЕГЕНДАРНЫЙ","icon":"🌟","type":"legendary"},{"name":"Король пустоты","rarity":"ЛЕГЕНДАРНЫЙ","icon":"🕳️","type":"legendary"},{"name":"Кибербог","rarity":"ЛЕГЕНДАРНЫЙ","icon":"🤖","type":"legendary"},{"name":"Алмазный властелин","rarity":"ЛЕГЕНДАРНЫЙ","icon":"💠","type":"legendary"},{"name":"Вечный огонь","rarity":"ЛЕГЕНДАРНЫЙ","icon":"🔥","type":"legendary"},{"name":"Мифический странник","rarity":"МИФИЧЕСКИЙ","icon":"🧙","type":"mythic"},{"name":"Древний бог","rarity":"МИФИЧЕСКИЙ","icon":"🔱","type":"mythic"},{"name":"Звёздный дракон","rarity":"МИФИЧЕСКИЙ","icon":"🐲","type":"mythic"},{"name":"Повелитель времени","rarity":"МИФИЧЕСКИЙ","icon":"⌛","type":"mythic"},{"name":"Астральный дух","rarity":"МИФИЧЕСКИЙ","icon":"👁️","type":"mythic"},{"name":"Бессмертный","rarity":"МИФИЧЕСКИЙ","icon":"♾️","type":"mythic"},{"name":"Хранитель миров","rarity":"МИФИЧЕСКИЙ","icon":"🌍","type":"mythic"},{"name":"Космический ужас","rarity":"МИФИЧЕСКИЙ","icon":"👾","type":"mythic"},{"name":"Владыка хаоса","rarity":"МИФИЧЕСКИЙ","icon":"🌀","type":"mythic"},{"name":"Последний бог","rarity":"МИФИЧЕСКИЙ","icon":"☄️","type":"mythic"},{"name":"Хроматический хаос","rarity":"ХРОМАТИЧЕСКИЙ","icon":"🌈","type":"chromatic"},{"name":"Радужный демон","rarity":"ХРОМАТИЧЕСКИЙ","icon":"😈","type":"chromatic"},{"name":"Переливчатый","rarity":"ХРОМАТИЧЕСКИЙ","icon":"💎","type":"chromatic"},{"name":"Неоновая буря","rarity":"ХРОМАТИЧЕСКИЙ","icon":"🌈","type":"chromatic"},{"name":"Космический спектр","rarity":"ХРОМАТИЧЕСКИЙ","icon":"🌌","type":"chromatic"},{"name":"Призма","rarity":"ХРОМАТИЧЕСКИЙ","icon":"🔮","type":"chromatic"},{"name":"Абсолютный цвет","rarity":"ХРОМАТИЧЕСКИЙ","icon":"✨","type":"chromatic"},{"name":"Чёрная запрещённая дыра","rarity":"ЧЁРНАЯ ЗАПРЕЩЁННАЯ ДЫРА","icon":"🕳️","type":"blackhole"},{"name":"Запретный ужас","rarity":"ЧЁРНАЯ ЗАПРЕЩЁННАЯ ДЫРА","icon":"☠️","type":"blackhole"},{"name":"Чёрный абсолют","rarity":"ЧЁРНАЯ ЗАПРЕЩЁННАЯ ДЫРА","icon":"🌑","type":"blackhole"}];
+
 let opening = false;
-let inventory = [];
+let inventory = JSON.parse(localStorage.getItem("trash_inventory") || "[]");
 
 function randomSkin(){
   const roll = Math.random() * 100;
+
+  if (roll < 0.1) {
+    const pool = skins.filter(s => s.type === "blackhole");
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
   const rarity = roll < 65 ? "common" : roll < 95 ? "rare" : "epic";
   const pool = skins.filter(s => s.type === rarity);
-  return pool[Math.floor(Math.random() * pool.length)];
+ return pool[Math.floor(Math.random() * pool.length)];
 }
+
+   
+
 function makeCard(skin){
   const card = document.createElement("div");
   card.className = "skin " + skin.type;
@@ -64,46 +74,60 @@ function makeCard(skin){
   card.append(icon, name);
   return card;
 }
+
+function renderInventory(){
+  document.getElementById("items").replaceChildren(...inventory.map(s => {
+    const item = document.createElement("div");
+    item.className = "inventory-item";
+    item.textContent = `${s.icon} ${s.name} — ${s.rarity}`;
+    return item;
+  }));
+}
+
+renderInventory();
+
 function openCase(){
   if(opening) return;
   opening = true;
+
   const button = document.getElementById("openButton");
   const box = document.getElementById("case");
   const roulette = document.getElementById("roulette");
   const track = document.getElementById("track");
   const result = document.getElementById("result");
+
   button.disabled = true;
   result.textContent = "🎰 ОТКРЫВАЕМ КЕЙС...";
   box.classList.add("shake");
+
   const winner = randomSkin();
   const cards = Array.from({length:30}, () => randomSkin());
   cards[24] = winner;
+
   track.replaceChildren(...cards.map(makeCard));
   roulette.style.display = "block";
   track.style.transition = "none";
   track.style.transform = "translateX(0px)";
+
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       const winnerCard = track.children[24];
       const distance = winnerCard.offsetLeft + winnerCard.offsetWidth / 2 - roulette.clientWidth / 2;
+
       track.style.transition = "transform 4.5s cubic-bezier(.08,.75,.12,1)";
       track.style.transform = `translateX(-${distance}px)`;
     });
   });
+
   setTimeout(() => {
     box.classList.remove("shake");
     result.innerHTML = `🎉 ВЫПАЛ СКИН!<br>${winner.icon} ${winner.name}<br>Редкость: ${winner.rarity}`;
+
     inventory.push(winner);
-    document.getElementById("items").replaceChildren(...inventory.map(s => {
-      const item = document.createElement("div");
-      item.className = "inventory-item";
-      item.textContent = `${s.icon} ${s.name} — ${s.rarity}`;
-      return item;
-    }));
+    localStorage.setItem("trash_inventory", JSON.stringify(inventory));
+    renderInventory();
+
     button.disabled = false;
     opening = false;
   }, 4700);
 }
-</script>
-</body>
-</html>
