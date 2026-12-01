@@ -49,45 +49,56 @@ const skins = [{"name":"Мусорщик","rarity":"ОБЫЧНЫЙ","icon":"🗑
 let opening = false;
 let inventory = JSON.parse(localStorage.getItem("trash_inventory") || "[]");
 
-function randomSkin(){
+function randomSkin() {
   const roll = Math.random() * 100;
+  let rarity;
 
-  if (roll < 0.1) {
-    const pool = skins.filter(s => s.type === "blackhole");
-    return pool[Math.floor(Math.random() * pool.length)];
-  }
+  if (roll < 0.1) rarity = "blackhole";
+  else if (roll < 1) rarity = "chromatic";
+  else if (roll < 3) rarity = "mythic";
+  else if (roll < 8) rarity = "legendary";
+  else if (roll < 20) rarity = "epic";
+  else if (roll < 50) rarity = "rare";
+  else rarity = "common";
 
-  const rarity = roll < 65 ? "common" : roll < 95 ? "rare" : "epic";
   const pool = skins.filter(s => s.type === rarity);
- return pool[Math.floor(Math.random() * pool.length)];
+  return pool[Math.floor(Math.random() * pool.length)];
 }
 
-   
-
-function makeCard(skin){
+function makeCard(skin) {
   const card = document.createElement("div");
   card.className = "skin " + skin.type;
+
   const icon = document.createElement("span");
   icon.textContent = skin.icon;
+
   const name = document.createElement("small");
   name.textContent = skin.name;
+
   card.append(icon, name);
   return card;
 }
 
-function renderInventory(){
-  document.getElementById("items").replaceChildren(...inventory.map(s => {
+function renderInventory() {
+  const items = document.getElementById("items");
+
+  items.replaceChildren(...inventory.map(s => {
     const item = document.createElement("div");
     item.className = "inventory-item";
     item.textContent = `${s.icon} ${s.name} — ${s.rarity}`;
     return item;
   }));
+
+  if (inventory.length === 0) {
+    items.textContent = "Пока пусто";
+  }
 }
 
 renderInventory();
 
-function openCase(){
-  if(opening) return;
+function openCase() {
+  if (opening) return;
+
   opening = true;
 
   const button = document.getElementById("openButton");
@@ -101,10 +112,12 @@ function openCase(){
   box.classList.add("shake");
 
   const winner = randomSkin();
-  const cards = Array.from({length:30}, () => randomSkin());
+  const cards = Array.from({ length: 30 }, () => randomSkin());
+
   cards[24] = winner;
 
   track.replaceChildren(...cards.map(makeCard));
+
   roulette.style.display = "block";
   track.style.transition = "none";
   track.style.transform = "translateX(0px)";
@@ -112,22 +125,38 @@ function openCase(){
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       const winnerCard = track.children[24];
-      const distance = winnerCard.offsetLeft + winnerCard.offsetWidth / 2 - roulette.clientWidth / 2;
 
-      track.style.transition = "transform 4.5s cubic-bezier(.08,.75,.12,1)";
+      const distance =
+        winnerCard.offsetLeft +
+        winnerCard.offsetWidth / 2 -
+        roulette.clientWidth / 2;
+
+      track.style.transition =
+        "transform 4.5s cubic-bezier(.08,.75,.12,1)";
+
       track.style.transform = `translateX(-${distance}px)`;
     });
   });
 
   setTimeout(() => {
     box.classList.remove("shake");
-    result.innerHTML = `🎉 ВЫПАЛ СКИН!<br>${winner.icon} ${winner.name}<br>Редкость: ${winner.rarity}`;
+
+    result.innerHTML =
+      `🎉 ВЫПАЛ СКИН!<br>${winner.icon} ${winner.name}<br>Редкость: ${winner.rarity}`;
 
     inventory.push(winner);
-    localStorage.setItem("trash_inventory", JSON.stringify(inventory));
+
+    localStorage.setItem(
+      "trash_inventory",
+      JSON.stringify(inventory)
+    );
+
     renderInventory();
 
     button.disabled = false;
     opening = false;
   }, 4700);
 }
+</script>
+</body>
+</html>
