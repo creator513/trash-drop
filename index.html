@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -34,6 +35,11 @@ button {
   font-size: 18px;
   font-weight: bold;
 }
+#result {
+  margin-top: 30px;
+  font-size: 24px;
+  font-weight: bold;
+}
 </style>
 </head>
 <body>
@@ -41,10 +47,34 @@ button {
 <main>
 <h2>Добро пожаловать!</h2>
 <p>Твоя игра начинается здесь.</p>
-<div class="balance">0 TC</div>
-<button onclick="alert('Скоро здесь появятся кейсы!')">
-🎁 ОТКРЫТЬ КЕЙС
-</button>
+<div class="balance" id="balance">0 TC</div>
+<button onclick="openCase()">🎁 ОТКРЫТЬ КЕЙС</button>
+<div id="result"></div>
 </main>
+
+<script>
+let balance = 0;
+let opening = false;
+
+function openCase() {
+  if (opening) return;
+  opening = true;
+
+  const result = document.getElementById("result");
+  result.textContent = "🎲 Открываем кейс...";
+  
+  setTimeout(() => {
+    const roll = Math.random() * 100;
+    let rarity;
+
+    if (roll < 65) rarity = "ОБЫЧНЫЙ";
+    else if (roll < 95) rarity = "РЕДКИЙ";
+    else rarity = "ЭПИЧЕСКИЙ";
+
+    result.textContent = "🎉 Выпал скин: " + rarity + "!";
+    opening = false;
+  }, 1500);
+}
+</script>
 </body>
 </html>
